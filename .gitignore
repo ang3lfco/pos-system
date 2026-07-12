@@ -1,0 +1,7 @@
+# .gitignore raiz - pos-sytem (pos-backend + pos-frontend)
+
+target/
+pos-backend/target/
+pos-frontend/target/
+
+.vscode/

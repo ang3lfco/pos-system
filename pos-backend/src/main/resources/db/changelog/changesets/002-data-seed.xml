@@ -1,0 +1,729 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <!-- ============================================
+         CHANGESET 002 – datos de prueba / seed
+         ============================================ -->
+
+    <!-- roles -->
+    <changeSet id="002-01" author="pos-dev">
+        <insert tableName="roles"><column name="name" value="ADMIN"/></insert>
+        <insert tableName="roles"><column name="name" value="CASHIER"/></insert>
+        <insert tableName="roles"><column name="name" value="KITCHEN"/></insert>
+    </changeSet>
+
+    <!-- usuarios (password = "1234" cifrado con BCrypt) -->
+    <!-- nota: generar el hash real con: BCrypt.hashpw("1234", BCrypt.gensalt(10)) -->
+    <changeSet id="002-02" author="pos-dev">
+        <insert tableName="users">
+            <column name="username" value="admin"/>
+            <column name="password" value="1234"/>
+            <column name="full_name" value="Administrador"/>
+            <column name="active" valueBoolean="true"/>
+            <column name="role_id" valueNumeric="1"/>
+        </insert>
+        <insert tableName="users">
+            <column name="username" value="cajero1"/>
+            <column name="password" value="1234"/>
+            <column name="full_name" value="Cajero Uno"/>
+            <column name="active" valueBoolean="true"/>
+            <column name="role_id" valueNumeric="2"/>
+        </insert>
+    </changeSet>
+
+    <!-- categorias (20+ categorías) -->
+    <changeSet id="002-03" author="pos-dev">
+        <insert tableName="categories">
+            <column name="name" value="Bebidas Calientes"/>
+            <column name="description" value="Cafés, tés y bebidas calientes"/>
+            <column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="categories">
+            <column name="name" value="Bebidas Frías"/>
+            <column name="description" value="Refrescos naturales y preparados fríos"/>
+            <column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="categories">
+            <column name="name" value="Refrescos y Sodas"/>
+            <column name="description" value="Bebidas carbonatadas"/>
+            <column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="categories">
+            <column name="name" value="Jugos y Licuados"/>
+            <column name="description" value="Jugos naturales y licuados de fruta"/>
+            <column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="categories">
+            <column name="name" value="Desayunos"/>
+            <column name="description" value="Platillos para desayuno"/>
+            <column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="categories">
+            <column name="name" value="Hamburguesas"/>
+            <column name="description" value="Hamburguesas clásicas y especiales"/>
+            <column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="categories">
+            <column name="name" value="Pizzas"/>
+            <column name="description" value="Pizzas individuales y familiares"/>
+            <column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="categories">
+            <column name="name" value="Tacos y Antojitos"/>
+            <column name="description" value="Tacos, quesadillas y antojitos mexicanos"/>
+            <column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="categories">
+            <column name="name" value="Ensaladas"/>
+            <column name="description" value="Ensaladas frescas"/>
+            <column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="categories">
+            <column name="name" value="Sopas y Caldos"/>
+            <column name="description" value="Sopas y caldos reconfortantes"/>
+            <column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="categories">
+            <column name="name" value="Platos Fuertes"/>
+            <column name="description" value="Platillos principales"/>
+            <column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="categories">
+            <column name="name" value="Postres"/>
+            <column name="description" value="Pasteles, dulces y postres"/>
+            <column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="categories">
+            <column name="name" value="Helados y Frozen"/>
+            <column name="description" value="Helados y postres fríos"/>
+            <column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="categories">
+            <column name="name" value="Snacks"/>
+            <column name="description" value="Botanas y snacks rápidos"/>
+            <column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="categories">
+            <column name="name" value="Acompañamientos"/>
+            <column name="description" value="Papas, arroz, ensaladas y extras"/>
+            <column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="categories">
+            <column name="name" value="Comida Vegetariana"/>
+            <column name="description" value="Opciones sin carne"/>
+            <column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="categories">
+            <column name="name" value="Mariscos"/>
+            <column name="description" value="Platillos con mariscos"/>
+            <column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="categories">
+            <column name="name" value="Carnes"/>
+            <column name="description" value="Carnes rojas y parrilla"/>
+            <column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="categories">
+            <column name="name" value="Pollo"/>
+            <column name="description" value="Platillos de pollo"/>
+            <column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="categories">
+            <column name="name" value="Comida Rápida"/>
+            <column name="description" value="Hot dogs, sandwiches y comida rápida"/>
+            <column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="categories">
+            <column name="name" value="Especialidades de la Casa"/>
+            <column name="description" value="Platillos signature"/>
+            <column name="active" valueBoolean="true"/>
+        </insert>
+    </changeSet>
+
+    <!-- productos (mínimo 8 por categoría) -->
+    <changeSet id="002-04" author="pos-dev">
+
+        <!-- ==================== CATEGORÍA 1: Bebidas Calientes ==================== -->
+        <insert tableName="products">
+            <column name="sku" value="BC-001"/><column name="name" value="Café Americano"/><column name="price" valueNumeric="35.00"/><column name="cost" valueNumeric="10.00"/><column name="stock" valueNumeric="999"/><column name="track_stock" valueBoolean="false"/><column name="category_id" valueNumeric="1"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="BC-002"/><column name="name" value="Cappuccino"/><column name="price" valueNumeric="48.00"/><column name="cost" valueNumeric="15.00"/><column name="stock" valueNumeric="999"/><column name="track_stock" valueBoolean="false"/><column name="category_id" valueNumeric="1"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="BC-003"/><column name="name" value="Latte"/><column name="price" valueNumeric="50.00"/><column name="cost" valueNumeric="16.00"/><column name="stock" valueNumeric="999"/><column name="track_stock" valueBoolean="false"/><column name="category_id" valueNumeric="1"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="BC-004"/><column name="name" value="Moka"/><column name="price" valueNumeric="52.00"/><column name="cost" valueNumeric="17.00"/><column name="stock" valueNumeric="999"/><column name="track_stock" valueBoolean="false"/><column name="category_id" valueNumeric="1"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="BC-005"/><column name="name" value="Chocolate Caliente"/><column name="price" valueNumeric="45.00"/><column name="cost" valueNumeric="13.00"/><column name="stock" valueNumeric="999"/><column name="track_stock" valueBoolean="false"/><column name="category_id" valueNumeric="1"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="BC-006"/><column name="name" value="Té Chai"/><column name="price" valueNumeric="46.00"/><column name="cost" valueNumeric="14.00"/><column name="stock" valueNumeric="999"/><column name="track_stock" valueBoolean="false"/><column name="category_id" valueNumeric="1"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="BC-007"/><column name="name" value="Té Verde"/><column name="price" valueNumeric="38.00"/><column name="cost" valueNumeric="11.00"/><column name="stock" valueNumeric="999"/><column name="track_stock" valueBoolean="false"/><column name="category_id" valueNumeric="1"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="BC-008"/><column name="name" value="Café Expreso"/><column name="price" valueNumeric="40.00"/><column name="cost" valueNumeric="12.00"/><column name="stock" valueNumeric="999"/><column name="track_stock" valueBoolean="false"/><column name="category_id" valueNumeric="1"/><column name="active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ==================== CATEGORÍA 2: Bebidas Frías ==================== -->
+        <insert tableName="products">
+            <column name="sku" value="BF-001"/><column name="name" value="Limonada Natural"/><column name="price" valueNumeric="38.00"/><column name="cost" valueNumeric="9.00"/><column name="stock" valueNumeric="999"/><column name="track_stock" valueBoolean="false"/><column name="category_id" valueNumeric="2"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="BF-002"/><column name="name" value="Naranjada"/><column name="price" valueNumeric="38.00"/><column name="cost" valueNumeric="9.00"/><column name="stock" valueNumeric="999"/><column name="track_stock" valueBoolean="false"/><column name="category_id" valueNumeric="2"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="BF-003"/><column name="name" value="Agua Fresca de Jamaica"/><column name="price" valueNumeric="35.00"/><column name="cost" valueNumeric="8.00"/><column name="stock" valueNumeric="999"/><column name="track_stock" valueBoolean="false"/><column name="category_id" valueNumeric="2"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="BF-004"/><column name="name" value="Horchata"/><column name="price" valueNumeric="40.00"/><column name="cost" valueNumeric="10.00"/><column name="stock" valueNumeric="999"/><column name="track_stock" valueBoolean="false"/><column name="category_id" valueNumeric="2"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="BF-005"/><column name="name" value="Té Helado"/><column name="price" valueNumeric="36.00"/><column name="cost" valueNumeric="9.00"/><column name="stock" valueNumeric="999"/><column name="track_stock" valueBoolean="false"/><column name="category_id" valueNumeric="2"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="BF-006"/><column name="name" value="Frappé de Café"/><column name="price" valueNumeric="55.00"/><column name="cost" valueNumeric="18.00"/><column name="stock" valueNumeric="999"/><column name="track_stock" valueBoolean="false"/><column name="category_id" valueNumeric="2"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="BF-007"/><column name="name" value="Smoothie de Fresa"/><column name="price" valueNumeric="52.00"/><column name="cost" valueNumeric="17.00"/><column name="stock" valueNumeric="999"/><column name="track_stock" valueBoolean="false"/><column name="category_id" valueNumeric="2"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="BF-008"/><column name="name" value="Agua Mineral"/><column name="price" valueNumeric="28.00"/><column name="cost" valueNumeric="8.00"/><column name="stock" valueNumeric="200"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="2"/><column name="active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ==================== CATEGORÍA 3: Refrescos y Sodas ==================== -->
+        <insert tableName="products">
+            <column name="sku" value="REF-001"/><column name="name" value="Coca Cola"/><column name="price" valueNumeric="30.00"/><column name="cost" valueNumeric="10.00"/><column name="stock" valueNumeric="300"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="3"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="REF-002"/><column name="name" value="Sprite"/><column name="price" valueNumeric="30.00"/><column name="cost" valueNumeric="10.00"/><column name="stock" valueNumeric="300"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="3"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="REF-003"/><column name="name" value="Fanta Naranja"/><column name="price" valueNumeric="30.00"/><column name="cost" valueNumeric="10.00"/><column name="stock" valueNumeric="250"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="3"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="REF-004"/><column name="name" value="Pepsi"/><column name="price" valueNumeric="29.00"/><column name="cost" valueNumeric="9.50"/><column name="stock" valueNumeric="280"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="3"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="REF-005"/><column name="name" value="Manzanita"/><column name="price" valueNumeric="30.00"/><column name="cost" valueNumeric="10.00"/><column name="stock" valueNumeric="200"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="3"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="REF-006"/><column name="name" value="7 Up"/><column name="price" valueNumeric="30.00"/><column name="cost" valueNumeric="10.00"/><column name="stock" valueNumeric="220"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="3"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="REF-007"/><column name="name" value="Coca Cola Zero"/><column name="price" valueNumeric="32.00"/><column name="cost" valueNumeric="11.00"/><column name="stock" valueNumeric="180"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="3"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="REF-008"/><column name="name" value="Sprite Zero"/><column name="price" valueNumeric="32.00"/><column name="cost" valueNumeric="11.00"/><column name="stock" valueNumeric="160"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="3"/><column name="active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ==================== CATEGORÍA 4: Jugos y Licuados ==================== -->
+        <insert tableName="products">
+            <column name="sku" value="JUG-001"/><column name="name" value="Jugo de Naranja Natural"/><column name="price" valueNumeric="45.00"/><column name="cost" valueNumeric="12.00"/><column name="stock" valueNumeric="999"/><column name="track_stock" valueBoolean="false"/><column name="category_id" valueNumeric="4"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="JUG-002"/><column name="name" value="Licuado de Fresa con Plátano"/><column name="price" valueNumeric="52.00"/><column name="cost" valueNumeric="15.00"/><column name="stock" valueNumeric="999"/><column name="track_stock" valueBoolean="false"/><column name="category_id" valueNumeric="4"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="JUG-003"/><column name="name" value="Jugo Verde Detox"/><column name="price" valueNumeric="55.00"/><column name="cost" valueNumeric="18.00"/><column name="stock" valueNumeric="999"/><column name="track_stock" valueBoolean="false"/><column name="category_id" valueNumeric="4"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="JUG-004"/><column name="name" value="Licuado de Mango"/><column name="price" valueNumeric="50.00"/><column name="cost" valueNumeric="14.00"/><column name="stock" valueNumeric="999"/><column name="track_stock" valueBoolean="false"/><column name="category_id" valueNumeric="4"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="JUG-005"/><column name="name" value="Jugo de Piña"/><column name="price" valueNumeric="42.00"/><column name="cost" valueNumeric="11.00"/><column name="stock" valueNumeric="999"/><column name="track_stock" valueBoolean="false"/><column name="category_id" valueNumeric="4"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="JUG-006"/><column name="name" value="Licuado de Chocolate con Plátano"/><column name="price" valueNumeric="58.00"/><column name="cost" valueNumeric="16.00"/><column name="stock" valueNumeric="999"/><column name="track_stock" valueBoolean="false"/><column name="category_id" valueNumeric="4"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="JUG-007"/><column name="name" value="Jugo de Zanahoria"/><column name="price" valueNumeric="40.00"/><column name="cost" valueNumeric="10.00"/><column name="stock" valueNumeric="999"/><column name="track_stock" valueBoolean="false"/><column name="category_id" valueNumeric="4"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="JUG-008"/><column name="name" value="Licuado de Melón"/><column name="price" valueNumeric="48.00"/><column name="cost" valueNumeric="13.00"/><column name="stock" valueNumeric="999"/><column name="track_stock" valueBoolean="false"/><column name="category_id" valueNumeric="4"/><column name="active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ==================== CATEGORÍA 5: Desayunos ==================== -->
+        <insert tableName="products">
+            <column name="sku" value="DES-001"/><column name="name" value="Hot Cakes con Miel"/><column name="price" valueNumeric="85.00"/><column name="cost" valueNumeric="28.00"/><column name="stock" valueNumeric="80"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="5"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="DES-002"/><column name="name" value="Omelette de Jamón y Queso"/><column name="price" valueNumeric="95.00"/><column name="cost" valueNumeric="32.00"/><column name="stock" valueNumeric="70"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="5"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="DES-003"/><column name="name" value="Molletes con Frijoles"/><column name="price" valueNumeric="78.00"/><column name="cost" valueNumeric="25.00"/><column name="stock" valueNumeric="90"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="5"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="DES-004"/><column name="name" value="Chilaquiles Verdes"/><column name="price" valueNumeric="105.00"/><column name="cost" valueNumeric="38.00"/><column name="stock" valueNumeric="60"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="5"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="DES-005"/><column name="name" value="Huevos Rancheros"/><column name="price" valueNumeric="92.00"/><column name="cost" valueNumeric="30.00"/><column name="stock" valueNumeric="75"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="5"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="DES-006"/><column name="name" value="Tortilla Española"/><column name="price" valueNumeric="88.00"/><column name="cost" valueNumeric="29.00"/><column name="stock" valueNumeric="65"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="5"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="DES-007"/><column name="name" value="Avena con Frutas"/><column name="price" valueNumeric="70.00"/><column name="cost" valueNumeric="22.00"/><column name="stock" valueNumeric="100"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="5"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="DES-008"/><column name="name" value="French Toast"/><column name="price" valueNumeric="82.00"/><column name="cost" valueNumeric="27.00"/><column name="stock" valueNumeric="55"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="5"/><column name="active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ==================== CATEGORÍA 6: Hamburguesas ==================== -->
+        <insert tableName="products">
+            <column name="sku" value="HAM-001"/><column name="name" value="Hamburguesa Clásica"/><column name="price" valueNumeric="120.00"/><column name="cost" valueNumeric="45.00"/><column name="stock" valueNumeric="120"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="6"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="HAM-002"/><column name="name" value="Hamburguesa BBQ"/><column name="price" valueNumeric="135.00"/><column name="cost" valueNumeric="52.00"/><column name="stock" valueNumeric="100"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="6"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="HAM-003"/><column name="name" value="Hamburguesa con Queso"/><column name="price" valueNumeric="125.00"/><column name="cost" valueNumeric="48.00"/><column name="stock" valueNumeric="110"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="6"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="HAM-004"/><column name="name" value="Hamburguesa Doble Carne"/><column name="price" valueNumeric="165.00"/><column name="cost" valueNumeric="70.00"/><column name="stock" valueNumeric="80"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="6"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="HAM-005"/><column name="name" value="Hamburguesa Vegetariana"/><column name="price" valueNumeric="115.00"/><column name="cost" valueNumeric="42.00"/><column name="stock" valueNumeric="70"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="6"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="HAM-006"/><column name="name" value="Hamburguesa Mexicana"/><column name="price" valueNumeric="140.00"/><column name="cost" valueNumeric="55.00"/><column name="stock" valueNumeric="85"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="6"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="HAM-007"/><column name="name" value="Hamburguesa con Tocino"/><column name="price" valueNumeric="145.00"/><column name="cost" valueNumeric="58.00"/><column name="stock" valueNumeric="90"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="6"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="HAM-008"/><column name="name" value="Hamburguesa Jalapeño"/><column name="price" valueNumeric="130.00"/><column name="cost" valueNumeric="50.00"/><column name="stock" valueNumeric="75"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="6"/><column name="active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ==================== CATEGORÍA 7: Pizzas ==================== -->
+        <insert tableName="products">
+            <column name="sku" value="PIZ-001"/><column name="name" value="Pizza Pepperoni"/><column name="price" valueNumeric="180.00"/><column name="cost" valueNumeric="70.00"/><column name="stock" valueNumeric="60"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="7"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="PIZ-002"/><column name="name" value="Pizza Hawaiana"/><column name="price" valueNumeric="175.00"/><column name="cost" valueNumeric="68.00"/><column name="stock" valueNumeric="65"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="7"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="PIZ-003"/><column name="name" value="Pizza Margherita"/><column name="price" valueNumeric="165.00"/><column name="cost" valueNumeric="62.00"/><column name="stock" valueNumeric="70"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="7"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="PIZ-004"/><column name="name" value="Pizza Cuatro Quesos"/><column name="price" valueNumeric="190.00"/><column name="cost" valueNumeric="75.00"/><column name="stock" valueNumeric="55"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="7"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="PIZ-005"/><column name="name" value="Pizza Mexicana"/><column name="price" valueNumeric="185.00"/><column name="cost" valueNumeric="72.00"/><column name="stock" valueNumeric="50"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="7"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="PIZ-006"/><column name="name" value="Pizza Vegetariana"/><column name="price" valueNumeric="170.00"/><column name="cost" valueNumeric="65.00"/><column name="stock" valueNumeric="60"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="7"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="PIZ-007"/><column name="name" value="Pizza Suprema"/><column name="price" valueNumeric="195.00"/><column name="cost" valueNumeric="78.00"/><column name="stock" valueNumeric="45"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="7"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="PIZ-008"/><column name="name" value="Pizza BBQ Pollo"/><column name="price" valueNumeric="188.00"/><column name="cost" valueNumeric="74.00"/><column name="stock" valueNumeric="55"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="7"/><column name="active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ==================== CATEGORÍA 8: Tacos y Antojitos ==================== -->
+        <insert tableName="products">
+            <column name="sku" value="TAC-001"/><column name="name" value="Tacos al Pastor (3 uds)"/><column name="price" valueNumeric="95.00"/><column name="cost" valueNumeric="32.00"/><column name="stock" valueNumeric="150"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="8"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="TAC-002"/><column name="name" value="Tacos de Asada (3 uds)"/><column name="price" valueNumeric="110.00"/><column name="cost" valueNumeric="40.00"/><column name="stock" valueNumeric="140"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="8"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="TAC-003"/><column name="name" value="Quesadillas (2 uds)"/><column name="price" valueNumeric="80.00"/><column name="cost" valueNumeric="28.00"/><column name="stock" valueNumeric="130"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="8"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="TAC-004"/><column name="name" value="Tacos de Suadero"/><column name="price" valueNumeric="105.00"/><column name="cost" valueNumeric="36.00"/><column name="stock" valueNumeric="120"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="8"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="TAC-005"/><column name="name" value="Sopes de Chorizo"/><column name="price" valueNumeric="85.00"/><column name="cost" valueNumeric="30.00"/><column name="stock" valueNumeric="100"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="8"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="TAC-006"/><column name="name" value="Flautas de Pollo (3 uds)"/><column name="price" valueNumeric="90.00"/><column name="cost" valueNumeric="33.00"/><column name="stock" valueNumeric="95"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="8"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="TAC-007"/><column name="name" value="Tostadas de Tinga"/><column name="price" valueNumeric="75.00"/><column name="cost" valueNumeric="25.00"/><column name="stock" valueNumeric="110"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="8"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="TAC-008"/><column name="name" value="Nachos Supremos"/><column name="price" valueNumeric="115.00"/><column name="cost" valueNumeric="42.00"/><column name="stock" valueNumeric="80"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="8"/><column name="active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ==================== CATEGORÍA 9: Ensaladas ==================== -->
+        <insert tableName="products">
+            <column name="sku" value="ENS-001"/><column name="name" value="Ensalada César"/><column name="price" valueNumeric="95.00"/><column name="cost" valueNumeric="35.00"/><column name="stock" valueNumeric="90"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="9"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="ENS-002"/><column name="name" value="Ensalada de Pollo a la Parrilla"/><column name="price" valueNumeric="110.00"/><column name="cost" valueNumeric="42.00"/><column name="stock" valueNumeric="75"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="9"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="ENS-003"/><column name="name" value="Ensalada Mediterránea"/><column name="price" valueNumeric="98.00"/><column name="cost" valueNumeric="36.00"/><column name="stock" valueNumeric="65"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="9"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="ENS-004"/><column name="name" value="Ensalada de Atún"/><column name="price" valueNumeric="105.00"/><column name="cost" valueNumeric="38.00"/><column name="stock" valueNumeric="70"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="9"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="ENS-005"/><column name="name" value="Ensalada Waldorf"/><column name="price" valueNumeric="92.00"/><column name="cost" valueNumeric="34.00"/><column name="stock" valueNumeric="60"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="9"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="ENS-006"/><column name="name" value="Ensalada de Quinoa"/><column name="price" valueNumeric="115.00"/><column name="cost" valueNumeric="45.00"/><column name="stock" valueNumeric="55"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="9"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="ENS-007"/><column name="name" value="Ensalada Caprese"/><column name="price" valueNumeric="88.00"/><column name="cost" valueNumeric="32.00"/><column name="stock" valueNumeric="80"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="9"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="ENS-008"/><column name="name" value="Ensalada de Frutas"/><column name="price" valueNumeric="75.00"/><column name="cost" valueNumeric="25.00"/><column name="stock" valueNumeric="100"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="9"/><column name="active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ==================== CATEGORÍA 10: Sopas y Caldos ==================== -->
+        <insert tableName="products">
+            <column name="sku" value="SOP-001"/><column name="name" value="Sopa de Tortilla"/><column name="price" valueNumeric="85.00"/><column name="cost" valueNumeric="28.00"/><column name="stock" valueNumeric="80"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="10"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="SOP-002"/><column name="name" value="Caldo de Pollo"/><column name="price" valueNumeric="90.00"/><column name="cost" valueNumeric="30.00"/><column name="stock" valueNumeric="90"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="10"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="SOP-003"/><column name="name" value="Sopa de Fideo"/><column name="price" valueNumeric="68.00"/><column name="cost" valueNumeric="20.00"/><column name="stock" valueNumeric="120"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="10"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="SOP-004"/><column name="name" value="Caldo de Res"/><column name="price" valueNumeric="110.00"/><column name="cost" valueNumeric="42.00"/><column name="stock" valueNumeric="65"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="10"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="SOP-005"/><column name="name" value="Sopa de Hongos"/><column name="price" valueNumeric="82.00"/><column name="cost" valueNumeric="27.00"/><column name="stock" valueNumeric="70"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="10"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="SOP-006"/><column name="name" value="Crema de Elote"/><column name="price" valueNumeric="78.00"/><column name="cost" valueNumeric="25.00"/><column name="stock" valueNumeric="85"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="10"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="SOP-007"/><column name="name" value="Sopa de Mariscos"/><column name="price" valueNumeric="125.00"/><column name="cost" valueNumeric="55.00"/><column name="stock" valueNumeric="50"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="10"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="SOP-008"/><column name="name" value="Minestrone"/><column name="price" valueNumeric="88.00"/><column name="cost" valueNumeric="29.00"/><column name="stock" valueNumeric="60"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="10"/><column name="active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ==================== CATEGORÍA 11: Platos Fuertes ==================== -->
+        <insert tableName="products">
+            <column name="sku" value="PF-001"/><column name="name" value="Milanesa de Res"/><column name="price" valueNumeric="145.00"/><column name="cost" valueNumeric="55.00"/><column name="stock" valueNumeric="70"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="11"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="PF-002"/><column name="name" value="Pechuga a la Plancha"/><column name="price" valueNumeric="130.00"/><column name="cost" valueNumeric="48.00"/><column name="stock" valueNumeric="80"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="11"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="PF-003"/><column name="name" value="Filete de Salmón"/><column name="price" valueNumeric="195.00"/><column name="cost" valueNumeric="85.00"/><column name="stock" valueNumeric="45"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="11"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="PF-004"/><column name="name" value="Carne Asada con Frijoles"/><column name="price" valueNumeric="160.00"/><column name="cost" valueNumeric="65.00"/><column name="stock" valueNumeric="60"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="11"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="PF-005"/><column name="name" value="Enchiladas Suizas"/><column name="price" valueNumeric="115.00"/><column name="cost" valueNumeric="40.00"/><column name="stock" valueNumeric="90"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="11"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="PF-006"/><column name="name" value="Pasta Alfredo"/><column name="price" valueNumeric="125.00"/><column name="cost" valueNumeric="45.00"/><column name="stock" valueNumeric="75"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="11"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="PF-007"/><column name="name" value="Bistec a la Mexicana"/><column name="price" valueNumeric="150.00"/><column name="cost" valueNumeric="58.00"/><column name="stock" valueNumeric="65"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="11"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="PF-008"/><column name="name" value="Pollo en Mole"/><column name="price" valueNumeric="135.00"/><column name="cost" valueNumeric="50.00"/><column name="stock" valueNumeric="70"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="11"/><column name="active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ==================== CATEGORÍA 12: Postres ==================== -->
+        <insert tableName="products">
+            <column name="sku" value="POS-001"/><column name="name" value="Pay de Queso"/><column name="price" valueNumeric="55.00"/><column name="cost" valueNumeric="18.00"/><column name="stock" valueNumeric="80"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="12"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="POS-002"/><column name="name" value="Brownie con Helado"/><column name="price" valueNumeric="65.00"/><column name="cost" valueNumeric="22.00"/><column name="stock" valueNumeric="70"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="12"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="POS-003"/><column name="name" value="Pastel de Chocolate"/><column name="price" valueNumeric="68.00"/><column name="cost" valueNumeric="24.00"/><column name="stock" valueNumeric="60"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="12"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="POS-004"/><column name="name" value="Flan Napolitano"/><column name="price" valueNumeric="48.00"/><column name="cost" valueNumeric="15.00"/><column name="stock" valueNumeric="90"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="12"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="POS-005"/><column name="name" value="Cheesecake de Fresa"/><column name="price" valueNumeric="62.00"/><column name="cost" valueNumeric="20.00"/><column name="stock" valueNumeric="65"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="12"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="POS-006"/><column name="name" value="Churros con Chocolate"/><column name="price" valueNumeric="55.00"/><column name="cost" valueNumeric="18.00"/><column name="stock" valueNumeric="100"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="12"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="POS-007"/><column name="name" value="Tiramisú"/><column name="price" valueNumeric="70.00"/><column name="cost" valueNumeric="25.00"/><column name="stock" valueNumeric="50"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="12"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="POS-008"/><column name="name" value="Gelatina de Frutas"/><column name="price" valueNumeric="45.00"/><column name="cost" valueNumeric="12.00"/><column name="stock" valueNumeric="120"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="12"/><column name="active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ==================== CATEGORÍA 13: Helados y Frozen ==================== -->
+        <insert tableName="products">
+            <column name="sku" value="HEL-001"/><column name="name" value="Helado de Vainilla (2 bolas)"/><column name="price" valueNumeric="45.00"/><column name="cost" valueNumeric="12.00"/><column name="stock" valueNumeric="150"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="13"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="HEL-002"/><column name="name" value="Helado de Chocolate"/><column name="price" valueNumeric="48.00"/><column name="cost" valueNumeric="14.00"/><column name="stock" valueNumeric="140"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="13"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="HEL-003"/><column name="name" value="Sundae de Fresa"/><column name="price" valueNumeric="58.00"/><column name="cost" valueNumeric="19.00"/><column name="stock" valueNumeric="90"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="13"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="HEL-004"/><column name="name" value="Milkshake de Oreo"/><column name="price" valueNumeric="65.00"/><column name="cost" valueNumeric="22.00"/><column name="stock" valueNumeric="110"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="13"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="HEL-005"/><column name="name" value="Helado de Mango"/><column name="price" valueNumeric="50.00"/><column name="cost" valueNumeric="15.00"/><column name="stock" valueNumeric="120"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="13"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="HEL-006"/><column name="name" value="Banana Split"/><column name="price" valueNumeric="78.00"/><column name="cost" valueNumeric="28.00"/><column name="stock" valueNumeric="60"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="13"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="HEL-007"/><column name="name" value="Frozen de Limón"/><column name="price" valueNumeric="52.00"/><column name="cost" valueNumeric="16.00"/><column name="stock" valueNumeric="130"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="13"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="HEL-008"/><column name="name" value="Helado de Nuez"/><column name="price" valueNumeric="55.00"/><column name="cost" valueNumeric="17.00"/><column name="stock" valueNumeric="85"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="13"/><column name="active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ==================== CATEGORÍA 14: Snacks ==================== -->
+        <insert tableName="products">
+            <column name="sku" value="SNA-001"/><column name="name" value="Papas a la Francesa"/><column name="price" valueNumeric="65.00"/><column name="cost" valueNumeric="20.00"/><column name="stock" valueNumeric="150"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="14"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="SNA-002"/><column name="name" value="Aros de Cebolla"/><column name="price" valueNumeric="70.00"/><column name="cost" valueNumeric="22.00"/><column name="stock" valueNumeric="120"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="14"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="SNA-003"/><column name="name" value="Boneless BBQ"/><column name="price" valueNumeric="145.00"/><column name="cost" valueNumeric="55.00"/><column name="stock" valueNumeric="90"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="14"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="SNA-004"/><column name="name" value="Alitas Buffalo"/><column name="price" valueNumeric="150.00"/><column name="cost" valueNumeric="58.00"/><column name="stock" valueNumeric="85"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="14"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="SNA-005"/><column name="name" value="Palomitas de Maíz"/><column name="price" valueNumeric="45.00"/><column name="cost" valueNumeric="12.00"/><column name="stock" valueNumeric="200"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="14"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="SNA-006"/><column name="name" value="Totopos con Guacamole"/><column name="price" valueNumeric="85.00"/><column name="cost" valueNumeric="30.00"/><column name="stock" valueNumeric="100"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="14"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="SNA-007"/><column name="name" value="Hot Dog Clásico"/><column name="price" valueNumeric="55.00"/><column name="cost" valueNumeric="18.00"/><column name="stock" valueNumeric="110"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="14"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="SNA-008"/><column name="name" value="Croquetas de Papa"/><column name="price" valueNumeric="68.00"/><column name="cost" valueNumeric="21.00"/><column name="stock" valueNumeric="95"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="14"/><column name="active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ==================== CATEGORÍA 15: Acompañamientos ==================== -->
+        <insert tableName="products">
+            <column name="sku" value="ACO-001"/><column name="name" value="Arroz Blanco"/><column name="price" valueNumeric="35.00"/><column name="cost" valueNumeric="8.00"/><column name="stock" valueNumeric="200"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="15"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="ACO-002"/><column name="name" value="Frijoles Refritos"/><column name="price" valueNumeric="38.00"/><column name="cost" valueNumeric="9.00"/><column name="stock" valueNumeric="180"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="15"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="ACO-003"/><column name="name" value="Guacamole"/><column name="price" valueNumeric="55.00"/><column name="cost" valueNumeric="18.00"/><column name="stock" valueNumeric="120"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="15"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="ACO-004"/><column name="name" value="Ensalada de Col"/><column name="price" valueNumeric="42.00"/><column name="cost" valueNumeric="12.00"/><column name="stock" valueNumeric="150"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="15"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="ACO-005"/><column name="name" value="Papas Gratinadas"/><column name="price" valueNumeric="65.00"/><column name="cost" valueNumeric="22.00"/><column name="stock" valueNumeric="100"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="15"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="ACO-006"/><column name="name" value="Elote en Vaso"/><column name="price" valueNumeric="48.00"/><column name="cost" valueNumeric="15.00"/><column name="stock" valueNumeric="130"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="15"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="ACO-007"/><column name="name" value="Tortillas (4 uds)"/><column name="price" valueNumeric="25.00"/><column name="cost" valueNumeric="6.00"/><column name="stock" valueNumeric="300"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="15"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="ACO-008"/><column name="name" value="Salsa Picante Extra"/><column name="price" valueNumeric="18.00"/><column name="cost" valueNumeric="4.00"/><column name="stock" valueNumeric="250"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="15"/><column name="active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ==================== CATEGORÍA 16: Comida Vegetariana ==================== -->
+        <insert tableName="products">
+            <column name="sku" value="VEG-001"/><column name="name" value="Hamburguesa de Garbanzo"/><column name="price" valueNumeric="115.00"/><column name="cost" valueNumeric="40.00"/><column name="stock" valueNumeric="70"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="16"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="VEG-002"/><column name="name" value="Tacos de Nopales"/><column name="price" valueNumeric="88.00"/><column name="cost" valueNumeric="28.00"/><column name="stock" valueNumeric="100"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="16"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="VEG-003"/><column name="name" value="Ensalada de Quinoa y Verduras"/><column name="price" valueNumeric="105.00"/><column name="cost" valueNumeric="38.00"/><column name="stock" valueNumeric="65"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="16"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="VEG-004"/><column name="name" value="Pasta con Verduras al Pesto"/><column name="price" valueNumeric="120.00"/><column name="cost" valueNumeric="42.00"/><column name="stock" valueNumeric="75"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="16"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="VEG-005"/><column name="name" value="Quesadillas de Hongos"/><column name="price" valueNumeric="85.00"/><column name="cost" valueNumeric="29.00"/><column name="stock" valueNumeric="90"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="16"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="VEG-006"/><column name="name" value="Bowl de Falafel"/><column name="price" valueNumeric="125.00"/><column name="cost" valueNumeric="45.00"/><column name="stock" valueNumeric="60"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="16"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="VEG-007"/><column name="name" value="Sopa de Lentejas"/><column name="price" valueNumeric="78.00"/><column name="cost" valueNumeric="24.00"/><column name="stock" valueNumeric="100"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="16"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="VEG-008"/><column name="name" value="Wrap de Hummus y Verduras"/><column name="price" valueNumeric="95.00"/><column name="cost" valueNumeric="32.00"/><column name="stock" valueNumeric="85"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="16"/><column name="active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ==================== CATEGORÍA 17: Mariscos ==================== -->
+        <insert tableName="products">
+            <column name="sku" value="MAR-001"/><column name="name" value="Camarones al Ajillo"/><column name="price" valueNumeric="165.00"/><column name="cost" valueNumeric="68.00"/><column name="stock" valueNumeric="55"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="17"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="MAR-002"/><column name="name" value="Tacos de Pescado"/><column name="price" valueNumeric="130.00"/><column name="cost" valueNumeric="52.00"/><column name="stock" valueNumeric="70"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="17"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="MAR-003"/><column name="name" value="Filete de Pescado Empanizado"/><column name="price" valueNumeric="145.00"/><column name="cost" valueNumeric="58.00"/><column name="stock" valueNumeric="60"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="17"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="MAR-004"/><column name="name" value="Ceviche de Camarón"/><column name="price" valueNumeric="120.00"/><column name="cost" valueNumeric="45.00"/><column name="stock" valueNumeric="75"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="17"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="MAR-005"/><column name="name" value="Pulpo a la Gallega"/><column name="price" valueNumeric="175.00"/><column name="cost" valueNumeric="75.00"/><column name="stock" valueNumeric="40"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="17"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="MAR-006"/><column name="name" value="Sopa de Mariscos"/><column name="price" valueNumeric="155.00"/><column name="cost" valueNumeric="65.00"/><column name="stock" valueNumeric="50"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="17"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="MAR-007"/><column name="name" value="Camarones Empanizados"/><column name="price" valueNumeric="160.00"/><column name="cost" valueNumeric="66.00"/><column name="stock" valueNumeric="55"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="17"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="MAR-008"/><column name="name" value="Pescado a la Veracruzana"/><column name="price" valueNumeric="150.00"/><column name="cost" valueNumeric="60.00"/><column name="stock" valueNumeric="60"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="17"/><column name="active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ==================== CATEGORÍA 18: Carnes ==================== -->
+        <insert tableName="products">
+            <column name="sku" value="CAR-001"/><column name="name" value="Rib Eye a la Parrilla"/><column name="price" valueNumeric="245.00"/><column name="cost" valueNumeric="110.00"/><column name="stock" valueNumeric="40"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="18"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="CAR-002"/><column name="name" value="Arrachera con Papas"/><column name="price" valueNumeric="185.00"/><column name="cost" valueNumeric="75.00"/><column name="stock" valueNumeric="55"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="18"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="CAR-003"/><column name="name" value="Costillas BBQ"/><column name="price" valueNumeric="220.00"/><column name="cost" valueNumeric="95.00"/><column name="stock" valueNumeric="45"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="18"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="CAR-004"/><column name="name" value="Filete de Res con Champiñones"/><column name="price" valueNumeric="210.00"/><column name="cost" valueNumeric="88.00"/><column name="stock" valueNumeric="50"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="18"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="CAR-005"/><column name="name" value="T-Bone Steak"/><column name="price" valueNumeric="230.00"/><column name="cost" valueNumeric="105.00"/><column name="stock" valueNumeric="35"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="18"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="CAR-006"/><column name="name" value="Carne Asada Norteña"/><column name="price" valueNumeric="175.00"/><column name="cost" valueNumeric="70.00"/><column name="stock" valueNumeric="70"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="18"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="CAR-007"/><column name="name" value="Churrasco Argentino"/><column name="price" valueNumeric="198.00"/><column name="cost" valueNumeric="82.00"/><column name="stock" valueNumeric="45"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="18"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="CAR-008"/><column name="name" value="Albóndigas en Chipotle"/><column name="price" valueNumeric="135.00"/><column name="cost" valueNumeric="50.00"/><column name="stock" valueNumeric="80"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="18"/><column name="active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ==================== CATEGORÍA 19: Pollo ==================== -->
+        <insert tableName="products">
+            <column name="sku" value="POL-001"/><column name="name" value="Pollo a la Parrilla"/><column name="price" valueNumeric="130.00"/><column name="cost" valueNumeric="48.00"/><column name="stock" valueNumeric="85"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="19"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="POL-002"/><column name="name" value="Alitas de Pollo (6 uds)"/><column name="price" valueNumeric="110.00"/><column name="cost" valueNumeric="40.00"/><column name="stock" valueNumeric="100"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="19"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="POL-003"/><column name="name" value="Pollo en Salsa de Crema"/><column name="price" valueNumeric="140.00"/><column name="cost" valueNumeric="52.00"/><column name="stock" valueNumeric="70"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="19"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="POL-004"/><column name="name" value="Pechuga Rellena"/><column name="price" valueNumeric="155.00"/><column name="cost" valueNumeric="60.00"/><column name="stock" valueNumeric="60"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="19"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="POL-005"/><column name="name" value="Pollo Frito Crispy"/><column name="price" valueNumeric="125.00"/><column name="cost" valueNumeric="45.00"/><column name="stock" valueNumeric="90"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="19"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="POL-006"/><column name="name" value="Tacos de Pollo"/><column name="price" valueNumeric="98.00"/><column name="cost" valueNumeric="35.00"/><column name="stock" valueNumeric="120"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="19"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="POL-007"/><column name="name" value="Pollo al Mole Poblano"/><column name="price" valueNumeric="145.00"/><column name="cost" valueNumeric="55.00"/><column name="stock" valueNumeric="65"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="19"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="POL-008"/><column name="name" value="Brochetas de Pollo"/><column name="price" valueNumeric="135.00"/><column name="cost" valueNumeric="50.00"/><column name="stock" valueNumeric="75"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="19"/><column name="active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ==================== CATEGORÍA 20: Comida Rápida ==================== -->
+        <insert tableName="products">
+            <column name="sku" value="CR-001"/><column name="name" value="Hot Dog Clásico"/><column name="price" valueNumeric="55.00"/><column name="cost" valueNumeric="18.00"/><column name="stock" valueNumeric="150"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="20"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="CR-002"/><column name="name" value="Sandwich Club"/><column name="price" valueNumeric="95.00"/><column name="cost" valueNumeric="35.00"/><column name="stock" valueNumeric="90"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="20"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="CR-003"/><column name="name" value="Chicken Nuggets (8 uds)"/><column name="price" valueNumeric="85.00"/><column name="cost" valueNumeric="30.00"/><column name="stock" valueNumeric="120"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="20"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="CR-004"/><column name="name" value="Papas con Queso"/><column name="price" valueNumeric="75.00"/><column name="cost" valueNumeric="25.00"/><column name="stock" valueNumeric="130"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="20"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="CR-005"/><column name="name" value="Sandwich de Jamón y Queso"/><column name="price" valueNumeric="80.00"/><column name="cost" valueNumeric="28.00"/><column name="stock" valueNumeric="110"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="20"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="CR-006"/><column name="name" value="Torta Cubana"/><column name="price" valueNumeric="115.00"/><column name="cost" valueNumeric="42.00"/><column name="stock" valueNumeric="80"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="20"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="CR-007"/><column name="name" value="Burrito de Carne"/><column name="price" valueNumeric="98.00"/><column name="cost" valueNumeric="36.00"/><column name="stock" valueNumeric="95"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="20"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="CR-008"/><column name="name" value="Salchipulpos"/><column name="price" valueNumeric="72.00"/><column name="cost" valueNumeric="24.00"/><column name="stock" valueNumeric="140"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="20"/><column name="active" valueBoolean="true"/>
+        </insert>
+
+        <!-- ==================== CATEGORÍA 21: Especialidades de la Casa ==================== -->
+        <insert tableName="products">
+            <column name="sku" value="ESP-001"/><column name="name" value="Chiles en Nogada"/><column name="price" valueNumeric="165.00"/><column name="cost" valueNumeric="68.00"/><column name="stock" valueNumeric="50"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="21"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="ESP-002"/><column name="name" value="Mole Poblano Especial"/><column name="price" valueNumeric="155.00"/><column name="cost" valueNumeric="62.00"/><column name="stock" valueNumeric="55"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="21"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="ESP-003"/><column name="name" value="Cochinita Pibil"/><column name="price" valueNumeric="140.00"/><column name="cost" valueNumeric="55.00"/><column name="stock" valueNumeric="60"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="21"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="ESP-004"/><column name="name" value="Pescado a la Talla"/><column name="price" valueNumeric="180.00"/><column name="cost" valueNumeric="75.00"/><column name="stock" valueNumeric="45"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="21"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="ESP-005"/><column name="name" value="Tlayuda Oaxaqueña"/><column name="price" valueNumeric="125.00"/><column name="cost" valueNumeric="48.00"/><column name="stock" valueNumeric="70"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="21"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="ESP-006"/><column name="name" value="Birria de Res"/><column name="price" valueNumeric="135.00"/><column name="cost" valueNumeric="52.00"/><column name="stock" valueNumeric="80"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="21"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="ESP-007"/><column name="name" value="Cabrito al Horno"/><column name="price" valueNumeric="220.00"/><column name="cost" valueNumeric="95.00"/><column name="stock" valueNumeric="35"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="21"/><column name="active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="products">
+            <column name="sku" value="ESP-008"/><column name="name" value="Salmón en Costra de Hierbas"/><column name="price" valueNumeric="210.00"/><column name="cost" valueNumeric="88.00"/><column name="stock" valueNumeric="40"/><column name="track_stock" valueBoolean="true"/><column name="category_id" valueNumeric="21"/><column name="active" valueBoolean="true"/>
+        </insert>
+
+    </changeSet>
+
+    <!-- mesas -->
+    <changeSet id="002-05" author="pos-dev">
+        <insert tableName="tables_pos"><column name="number" valueNumeric="1"/><column name="label" value="Mesa 1"/><column name="status" value="FREE"/></insert>
+        <insert tableName="tables_pos"><column name="number" valueNumeric="2"/><column name="label" value="Mesa 2"/><column name="status" value="FREE"/></insert>
+        <insert tableName="tables_pos"><column name="number" valueNumeric="3"/><column name="label" value="Mesa 3"/><column name="status" value="FREE"/></insert>
+        <insert tableName="tables_pos"><column name="number" valueNumeric="4"/><column name="label" value="Barra"/><column name="status" value="FREE"/></insert>
+    </changeSet>
+
+    <!-- configuracion del negocio -->
+    <changeSet id="002-06" author="pos-dev">
+        <insert tableName="business_config">
+            <column name="config_key" value="business.name"/>
+            <column name="config_value" value="Mi Negocio POS"/>
+            <column name="description" value="Nombre del negocio"/>
+        </insert>
+        <insert tableName="business_config">
+            <column name="config_key" value="business.tax_rate"/>
+            <column name="config_value" value="0.16"/>
+            <column name="description" value="Tasa de IVA (0.16 = 16%)"/>
+        </insert>
+        <insert tableName="business_config">
+            <column name="config_key" value="business.currency"/>
+            <column name="config_value" value="MXN"/>
+            <column name="description" value="Moneda"/>
+        </insert>
+        <insert tableName="business_config">
+            <column name="config_key" value="business.receipt_footer"/>
+            <column name="config_value" value="¡Gracias por su visita!"/>
+            <column name="description" value="Pie de ticket"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>
